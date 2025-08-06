@@ -1,54 +1,68 @@
-# React + TypeScript + Vite
+# 🔐 React Protected Routing with Redux + sessionStorage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project implements a simple and secure **login system** using **React**, **Redux Toolkit**, and **React Router v6**, with session-based persistence. It restricts access to the Dashboard for unauthorized users and prevents access to login/signup once authenticated.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✅ Features
 
-## Expanding the ESLint configuration
+* 🔒 Protected routes using `ProtectedRoute.tsx`
+* 🚫 Prevents logged-in users from accessing `/login` or `/sign-up`
+* 🧠 Redux Toolkit for state management
+* 💾 sessionStorage to persist login across refresh
+* 🧭 React Router v6 for navigation and route protection
+* ✅ Logout resets Redux and session storage cleanly
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## 🚦 Auth Flow Summary
+
+| Action                            | Result                                     |
+| --------------------------------- | ------------------------------------------ |
+| Login as `admin/admin`            | Redirects to `/dashboard`                  |
+| Access `/dashboard` without login | Redirects to `/login`                      |
+| Try opening `/login` after login  | Redirects to `/dashboard`                  |
+| Logout                            | Redirects to `/login`, clears session data |
+
+---
+
+## 🧪 Sample Credentials
+
+```txt
+Username: venkat  
+Password: 12345
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🔑 Session Storage Keys
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+| Key         | Description         |
+| ----------- | ------------------- |
+| `userToken` | Stores user object  |
+| `username`  | (Optional) Username |
+
+---
+
+## 🚀 Getting Started
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/venkatkzy/login-page
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the app
+npm run dev
 ```
+
+---
+
+## 🔧 Future Enhancements
+
+* 🔐 Functional signup page with validation
+* 💡 Role-based access control
+* 🌐 Backend token validation
+* 🌙 UI improvements and dark mode
+
